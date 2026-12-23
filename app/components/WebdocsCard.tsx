@@ -7,10 +7,12 @@ import ProjectModal from "./ProjectModal";
 
 const project = PROJECTS.find((p) => p.id === "webdocs");
 
+// "short" is the wide, short card in the single-column grid (up to 560px, see
+// globals.css); "tall" is the card's shape in every wider grid.
 const SCREENSHOTS = [
-  { src: "/images/webdocs-1.png", mobile: "top-[2%] -left-[6%]", desktop: "min-[900px]:-ml-[6%]" },
-  { src: "/images/webdocs-2.png", mobile: "top-[27%] right-[16%]", desktop: "min-[900px]:ml-[32%]" },
-  { src: "/images/webdocs-3.png", mobile: "top-[54%] left-[2%]", desktop: "min-[900px]:-ml-[6%]" },
+  { src: "/images/webdocs-1.png", short: "top-[2%] -left-[6%]", tall: "min-[561px]:-ml-[6%]" },
+  { src: "/images/webdocs-2.png", short: "top-[27%] right-[16%]", tall: "min-[561px]:ml-[32%]" },
+  { src: "/images/webdocs-3.png", short: "top-[54%] left-[2%]", tall: "min-[561px]:-ml-[6%]" },
 ];
 
 export default function WebdocsCard() {
@@ -25,13 +27,14 @@ export default function WebdocsCard() {
         Webdocs
       </h2>
 
-      <div className="absolute inset-0 min-[900px]:top-[10%] min-[900px]:-bottom-4 min-[900px]:flex min-[900px]:flex-col min-[900px]:justify-between">
-        {SCREENSHOTS.map(({ src, mobile, desktop }) => (
+      <div className="absolute inset-0 min-[561px]:top-[10%] min-[561px]:-bottom-4 min-[561px]:flex min-[561px]:flex-col min-[561px]:justify-between">
+        {SCREENSHOTS.map(({ src, short, tall }) => (
           <div
             key={src}
-            className={`absolute ${mobile} h-[52%] aspect-[2/1] overflow-hidden shadow-lg min-[900px]:relative min-[900px]:top-auto min-[900px]:left-auto min-[900px]:right-auto min-[900px]:h-auto min-[900px]:w-[78%] min-[900px]:self-start ${desktop}`}
+            // The tall min-height keeps narrow cards filled; object-cover crops the right side.
+            className={`absolute ${short} w-[46%] min-w-[187px] aspect-[2/1] overflow-hidden shadow-lg min-[561px]:relative min-[561px]:inset-auto min-[561px]:w-[78%] min-[561px]:min-w-0 min-[561px]:min-h-[27%] min-[561px]:shrink-0 ${tall}`}
           >
-            <Image src={src} alt="" fill sizes="(max-width: 900px) 50vw, 25vw" className="object-cover object-left-top" />
+            <Image src={src} alt="" fill sizes="(max-width: 560px) 50vw, (max-width: 900px) 45vw, max(20vw, 300px)" className="object-cover object-left-top" />
           </div>
         ))}
       </div>

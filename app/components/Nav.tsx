@@ -1,23 +1,29 @@
+import Link from "next/link";
+import { SOCIAL_LINKS } from "../../constants";
+import Logo from "./Logo";
+
 export default function Nav() {
   return (
     <nav className="flex justify-between items-center mb-5 px-1">
-      <div
-        className="w-10 h-10 rounded-2xl flex items-center justify-center"
-        style={{ background: "rgba(78, 197, 213, 1)" }}
-      >
-        <span className="text-white font-black text-base leading-none">AP</span>
-      </div>
+      <Link href="/" aria-label="AP, home">
+        <Logo className="h-10 w-auto" />
+      </Link>
 
-      <div className="flex items-center gap-5">
-        <a href="#" className="font-semibold text-gray-900 hover:opacity-70 transition-opacity">
-          Resume
-        </a>
-        <a
-          href="#contact"
-          className="bg-gray-900 text-white px-5 py-2.5 rounded-2xl font-semibold text-base hover:bg-gray-700 transition-colors"
-        >
-          Contact Me!
-        </a>
+      <div className="flex items-center gap-2">
+        {SOCIAL_LINKS.map(({ name, url, iconPath }) => (
+          <a
+            key={name}
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${name} (opens in a new tab)`}
+            className="w-10 h-10 flex items-center justify-center text-gray-900 hover:opacity-70 transition-opacity"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" className="w-7 h-7" aria-hidden="true">
+              <path d={iconPath} />
+            </svg>
+          </a>
+        ))}
       </div>
     </nav>
   );
