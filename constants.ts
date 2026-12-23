@@ -57,8 +57,15 @@ export const PROJECTS: Project[] = [
   {
     id: "course-builder",
     title: "Course Builder",
-    description: "A platform for creating and managing online courses.",
-    tags: ["education", "courses", "platform"],
+    description: "Browser extension for building Themepack pages in the D2L Brightspace editor without writing HTML.",
+    tags: ["TypeScript", "Chrome Extension", "TinyMCE", "D2L Brightspace"],
+    role: "Built the assignments, steps, vocab list, and text + small image widgets, added a banner image tool that runs on Brightspace's own Insert Image dialog, limited widgets to the parts of a page where they belong, and wrote keyboard guards that keep Enter, Backspace, and Delete from breaking a widget's markup.",
+    highlights: [
+      "Type / on an empty line to search and insert headings, lists, and widgets",
+      "14 Themepack widgets, including accordions, tabs, flip cards, columns, and video grids",
+      "Floating toolbars to move, duplicate, or delete blocks, with each change undone in one step",
+      "One-column, two-column, and three-section starter layouts for new pages",
+    ],
   },
   {
     id: "strata-ui",
