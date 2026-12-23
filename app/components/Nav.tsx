@@ -1,14 +1,13 @@
+import Link from "next/link";
 import { SOCIAL_LINKS } from "../../constants";
+import Logo from "./Logo";
 
 export default function Nav() {
   return (
     <nav className="flex justify-between items-center mb-5 px-1">
-      <div
-        className="w-10 h-10 rounded-2xl flex items-center justify-center"
-        style={{ background: "rgba(78, 197, 213, 1)" }}
-      >
-        <span className="text-white font-black text-base leading-none">AP</span>
-      </div>
+      <Link href="/" aria-label="AP, home">
+        <Logo className="h-10 w-auto" />
+      </Link>
 
       <div className="flex items-center gap-2">
         {SOCIAL_LINKS.map(({ name, url, iconPath }) => (
