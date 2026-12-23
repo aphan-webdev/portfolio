@@ -1,24 +1,28 @@
+import Image from "next/image";
 import { TOOLS } from "../../constants";
 
 export default function ToolsCard() {
   return (
     <div
-      className="rounded-2xl p-4 overflow-hidden"
-      style={{ background: "rgba(78, 198, 213, 1)", gridArea: "tools" }}
+      className="@container relative rounded-2xl overflow-hidden"
+      style={{ background: "rgba(125, 183, 200, 1)", gridArea: "tools" }}
     >
-      <h2 className="text-2xl font-black text-gray-900 mb-2">Tools</h2>
-      <div className="grid grid-cols-4 gap-1">
+      <h2 className="absolute inset-0 flex items-center justify-center text-4xl font-black text-white/30">
+        Tools
+      </h2>
+      <ul>
         {TOOLS.map((tool) => (
-          <div
+          <li
             key={tool.name}
             title={tool.name}
-            className="h-10 rounded-2xl flex items-center justify-center font-bold text-base"
-            style={{ background: tool.bg, color: tool.text }}
+            // Scale with the card's width so icons don't collide when it's narrow.
+            className="absolute size-[min(2.25rem,11cqw)] -translate-x-1/2 -translate-y-1/2 drop-shadow-md"
+            style={{ left: `${tool.x}%`, top: `${tool.y}%` }}
           >
-            {tool.abbr}
-          </div>
+            <Image src={tool.icon} alt={tool.name} fill />
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }
