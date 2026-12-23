@@ -86,22 +86,24 @@ export const PROJECTS: Project[] = [
 
 export interface Tool {
   name: string;
-  bg: string;
-  text: string;
-  abbr: string;
+  icon: string;
+  /** Center of the icon, as a percentage of the card's width (x) and height (y). */
+  x: number;
+  y: number;
 }
 
 export const TOOLS: Tool[] = [
-  { name: "Sass", bg: "rgba(207, 100, 154, 1)", text: "rgba(255, 255, 255, 1)", abbr: "Sass" },
-  { name: "GitHub", bg: "rgba(36, 41, 46, 1)", text: "rgba(255, 255, 255, 1)", abbr: "GH" },
-  { name: "React", bg: "rgba(32, 35, 42, 1)", text: "rgba(97, 218, 251, 1)", abbr: "⚛" },
-  { name: "Next.js", bg: "rgba(0, 0, 0, 1)", text: "rgba(255, 255, 255, 1)", abbr: "N" },
-  { name: "Tailwind", bg: "rgba(14, 165, 233, 1)", text: "rgba(255, 255, 255, 1)", abbr: "TW" },
-  { name: "Neovim", bg: "rgba(87, 161, 67, 1)", text: "rgba(255, 255, 255, 1)", abbr: "NV" },
-  { name: "TypeScript", bg: "rgba(49, 120, 198, 1)", text: "rgba(255, 255, 255, 1)", abbr: "TS" },
-  { name: "JavaScript", bg: "rgba(247, 223, 30, 1)", text: "rgba(0, 0, 0, 1)", abbr: "JS" },
-  { name: "HTML5", bg: "rgba(227, 79, 38, 1)", text: "rgba(255, 255, 255, 1)", abbr: "H5" },
-  { name: "Vite", bg: "rgba(100, 108, 255, 1)", text: "rgba(255, 255, 255, 1)", abbr: "⚡" },
-  { name: "Figma", bg: "rgba(162, 89, 255, 1)", text: "rgba(255, 255, 255, 1)", abbr: "F" },
-  { name: "CSS3", bg: "rgba(41, 101, 241, 1)", text: "rgba(255, 255, 255, 1)", abbr: "CSS" },
+  { name: "Sass", icon: "/images/tools/sass.svg", x: 22, y: 17.5 },
+  { name: "GitHub", icon: "/images/tools/github.svg", x: 41.5, y: 19 },
+  { name: "React", icon: "/images/tools/react.svg", x: 58, y: 23 },
+  { name: "Next.js", icon: "/images/tools/nextjs.svg", x: 74.5, y: 27 },
+  { name: "Webpack", icon: "/images/tools/webpack.svg", x: 92, y: 20 },
+  { name: "TypeScript", icon: "/images/tools/typescript.svg", x: 9, y: 36 },
+  { name: "JavaScript", icon: "/images/tools/javascript.svg", x: 22.5, y: 56 },
+  { name: "CSS3", icon: "/images/tools/css3.svg", x: 87, y: 51.5 },
+  { name: "Node.js", icon: "/images/tools/nodejs.svg", x: 74, y: 65 },
+  { name: "HTML5", icon: "/images/tools/html5.svg", x: 7, y: 79.5 },
+  { name: "Vite", icon: "/images/tools/vitejs.svg", x: 34, y: 81 },
+  { name: "npm", icon: "/images/tools/npm.svg", x: 55.5, y: 80 },
+  { name: "Figma", icon: "/images/tools/figma.svg", x: 89, y: 81.5 },
 ];
